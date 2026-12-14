@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Re:QUIZ — Quiz wiedzy z Re:Zero: pytania fabularne, kultowe cytaty oraz zasady świata i magii z ochroną przed spoilerami (S1–S4).">
+  <meta name="theme-color" content="#877ce8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Re:QUIZ">
+  <meta property="og:url" content="https://niekapi.github.io/Re-Quiz/">
+  <meta property="og:title" content="Re:QUIZ — Quiz wiedzy Re:Zero">
+  <meta property="og:description" content="80 pytań z Re:Zero: fabuła, cytaty i lore świata z filtrem sezonów bez spoilerów oraz trybem Powrotu przez Śmierć.">
+  <meta property="og:image" content="https://niekapi.github.io/Re-Quiz/assets/img/bg2.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="736">
+  <meta property="og:image:height" content="414">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Re:QUIZ — Quiz wiedzy Re:Zero">
+  <meta name="twitter:description" content="Sprawdź wiedzę z Re:Zero: pytania o fabułę, cytaty i lore bez spoilerów + eksport wyniku PNG.">
+  <meta name="twitter:image" content="https://niekapi.github.io/Re-Quiz/assets/img/bg2.jpg">
+  <title>Re:QUIZ — Quiz wiedzy Re:Zero</title>
+
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.page-transition{display:none!important}</style></noscript>
+</head>
+<body class="scene-snow">
+  <!-- Cinematic center-split cross-page transition veil -->
+  <div class="page-transition is-entering" id="page-transition" aria-hidden="true">
+    <div class="page-transition-half page-transition-half--top"></div>
+    <div class="page-transition-half page-transition-half--bottom"></div>
+    <div class="page-transition-line"></div>
+    <div class="page-transition-mark">
+      <img src="assets/img/favicon.png" alt="" width="28" height="28" decoding="async">
+      <span class="page-transition-label" id="page-transition-label">QUIZ</span>
+    </div>
+  </div>
+
+  <!-- Lightweight atmospheric backdrop (animated snow.mp4 + instant bg2.jpg fallback) -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-image" id="bg-image"></div>
+    <video
+      class="bg-video"
+      id="bg-video"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      poster="assets/img/bg2.jpg"
+      aria-hidden="true"
+    >
+      <source src="assets/video/snow.mp4" type="video/mp4">
+    </video>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- Minimal top bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button
+        type="button"
+        class="nav-trigger"
+        id="nav-trigger"
+        aria-expanded="false"
+        aria-controls="side-drawer"
+        aria-label="Otwórz menu nawigacji"
+        title="Otwórz menu (Re:QUIZ)"
+      >
+        <svg class="nav-trigger-bars" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7"/>
+          <line x1="3" y1="12" x2="17" y2="12"/>
+          <line x1="3" y1="17" x2="21" y2="17"/>
+        </svg>
+        <img src="assets/img/favicon.png" alt="Re:" class="topbar-icon" width="20" height="20" decoding="async">
+        <span class="mono-label topbar-brand">QUIZ</span>
+        <span class="pulse-dot" id="global-status-dot" aria-hidden="true"></span>
+      </button>
+
+      <div class="topbar-controls">
+        <!-- Looped 5-track OST player -->
+        <div class="audio-bar" id="audio-bar" role="region" aria-label="Odtwarzacz muzyki Re:Zero">
+          <button type="button" class="audio-btn" id="audio-toggle" aria-label="Odtwórz lub wstrzymaj muzykę" title="Odtwórz / wstrzymaj muzykę (pętla 5 utworów)">
+            <svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+            <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16"/>
+              <rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+
+          <button type="button" class="audio-track-btn" id="audio-track-btn" title="Kliknij, aby odtworzyć lub wstrzymać">
+            <span class="audio-track-name" id="audio-track-name">Memento</span>
+            <span class="audio-track-idx" id="audio-track-idx">1/5</span>
+          </button>
+
+          <button type="button" class="audio-btn audio-btn--next" id="audio-next" aria-label="Następny utwór" title="Następny utwór w pętli">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4"/>
+              <rect x="17" y="4" width="2.5" height="16"/>
+            </svg>
+          </button>
+
+          <input
+            type="range"
+            id="audio-volume"
+            class="audio-volume"
+            min="0"
+            max="100"
+            step="5"
+            value="35"
+            aria-label="Głośność muzyki"
+            title="Głośność muzyki"
+          >
+        </div>
+      </div>
+    </div>
+    <div
+      class="audio-progress-track"
+      id="audio-progress-track"
+      role="slider"
+      tabindex="0"
+      aria-label="Przewijanie muzyki"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      title="Kliknij lub przeciągnij, aby przewinąć utwór"
+    >
+      <div class="audio-progress-rail" aria-hidden="true">
+        <div class="audio-progress-fill" id="audio-progress-fill"></div>
+      </div>
+      <div class="audio-progress-thumb" id="audio-progress-thumb" aria-hidden="true"></div>
+      <div class="audio-progress-tooltip" id="audio-progress-tooltip" aria-hidden="true">0:00 / 0:00</div>
+    </div>
+  </header>
+
+  <!-- Slide-out left navigation drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="Menu stron Re:Zero" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <img src="assets/img/favicon.png" alt="Re:" class="topbar-icon" width="22" height="22" decoding="async">
+        <span class="mono-label topbar-brand">QUIZ</span>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Zamknij menu" title="Zamknij (Esc)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-section-label">NAWIGACJA</div>
+    <nav class="drawer-nav">
+      <a href="../main_site/index.html" class="drawer-link" id="nav-link-main" data-transition-label="COUNTER">
+        <span class="drawer-link-index">01</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Odliczanie</span>
+          <span class="drawer-link-sub">Licznik dzienny, S1&ndash;S4 i symulator</span>
+        </span>
+      </a>
+
+      <a href="../sub_site_rankings/index.html" class="drawer-link" id="nav-link-rankings" data-transition-label="LIST">
+        <span class="drawer-link-index">02</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Rankingi</span>
+          <span class="drawer-link-sub">Oceny odcinków, Tier Lista i postacie</span>
+        </span>
+      </a>
+
+      <a href="index.html" class="drawer-link is-current" id="nav-link-quiz" data-transition-label="QUIZ" aria-current="page">
+        <span class="drawer-link-index">03</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Quiz</span>
+          <span class="drawer-link-sub">Pytania tekstowe: fabuła, cytaty i lore</span>
+        </span>
+      </a>
+
+      <a href="../sub_site_cut/index.html" class="drawer-link" id="nav-link-cut" data-transition-label="CUT">
+        <span class="drawer-link-index">04</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Ucięty Content</span>
+          <span class="drawer-link-sub">Wycięte sceny i sekrety z Light Novel</span>
+        </span>
+      </a>
+
+      <a href="../sub_site_if/index.html" class="drawer-link" id="nav-link-if" data-transition-label="IF">
+        <span class="drawer-link-index">05</span>
+        <span class="drawer-link-body">
+          <span class="drawer-link-title">Ścieżki IF</span>
+          <span class="drawer-link-sub">Alternatywne linie czasowe grzechów</span>
+        </span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <span>RE:ZERO &middot; ZAKŁAD 2026</span>
+      <span>ESC, ABY ZAMKNĄĆ</span>
+    </div>
+  </aside>
+
+  <main class="page-main">
+    <!-- Compact Masthead -->
+    <section class="hero-masthead" aria-label="Nagłówek Re:QUIZ">
+      <div class="brand-lockup">
+        <img
+          src="assets/img/logo-quiz.png"
+          alt="Re:QUIZ"
+          class="brand-logo"
+          width="860"
+          height="296"
+          decoding="async"
+        >
+      </div>
+      <div class="hero-divider" aria-hidden="true">
+        <span></span>
+        <i class="diamond"></i>
+        <span></span>
+      </div>
+      <p class="hero-subtitle">
+        <strong>TEST WIEDZY RE:ZERO</strong> &middot; FABUŁA, KULTOWE CYTATY I ZASADY ŚWIATA
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 1: LOBBY / KONFIGURACJA QUIZU
+         ===================================================================== -->
+    <section class="quiz-screen" id="quiz-setup" aria-label="Konfiguracja quizu">
+      <!-- Personal Records Strip -->
+      <div class="stats-strip" aria-label="Twoje rekordy">
+        <div class="stat-box">
+          <span class="mini-label">NAJLEPSZY WYNIK</span>
+          <span class="stat-val" id="stat-best-score">0 pkt</span>
+          <span class="stat-sub" id="stat-best-accuracy">Najlepsza celność: &mdash;</span>
+        </div>
+        <div class="stat-box">
+          <span class="mini-label">ROZEGRANE QUIZY</span>
+          <span class="stat-val" id="stat-games-played">0</span>
+          <span class="stat-sub" id="stat-total-correct">0 poprawnych odpowiedzi</span>
+        </div>
+        <div class="stat-box">
+          <span class="mini-label">REKORD SERII</span>
+          <span class="stat-val" id="stat-best-streak">0</span>
+          <span class="stat-sub">Poprawnych z rzędu</span>
+        </div>
+        <div class="stat-box">
+          <span class="mini-label">PRZETRWANIE (RBD)</span>
+          <span class="stat-val" id="stat-best-survival">0</span>
+          <span class="stat-sub">Rekord bez ani jednego błędu</span>
+        </div>
+      </div>
+
+      <!-- Spoiler Guard & Round Settings -->
+      <div class="panel-shell setup-controls">
+        <div class="setup-row">
+          <div class="setup-group">
+            <span class="eyebrow">OCHRONA PRZED SPOILERAMI &middot; ZAKRES SEZONÓW</span>
+            <div class="pill-group" id="scope-group" role="group" aria-label="Zakres sezonów">
+              <button type="button" class="pill-btn" data-scope="1">Tylko S1</button>
+              <button type="button" class="pill-btn is-active" data-scope="2">S1&ndash;S2 (Bez spoilerów S3+)</button>
+              <button type="button" class="pill-btn" data-scope="3">S1&ndash;S3</button>
+              <button type="button" class="pill-btn" data-scope="4">Całość S1&ndash;S4</button>
+            </div>
+          </div>
+
+          <div class="setup-group">
+            <span class="eyebrow">DŁUGOŚĆ RUNDY</span>
+            <div class="pill-group" id="length-group" role="group" aria-label="Liczba pytań">
+              <button type="button" class="pill-btn" data-length="5">5 pytań</button>
+              <button type="button" class="pill-btn is-active" data-length="10">10 pytań</button>
+              <button type="button" class="pill-btn" data-length="15">15 pytań</button>
+              <button type="button" class="pill-btn" data-length="20">20 pytań</button>
+              <button type="button" class="pill-btn pill-btn--crimson" data-length="survival">Przetrwanie (RBD)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Focused Text Quiz Categories -->
+      <div class="mode-grid" id="mode-grid" role="radiogroup" aria-label="Wybierz kategorię quizu">
+        <button type="button" class="mode-card is-selected" data-mode="all" role="radio" aria-checked="true">
+          <div class="mode-card-top">
+            <span class="mode-card-index">01</span>
+            <span class="mode-card-tag" id="tag-count-all">80 PYTAŃ</span>
+          </div>
+          <h2 class="mode-card-title">Pełny Test Wiedzy</h2>
+          <p class="mode-card-desc">Wszystkie pytania wymieszane razem: kluczowe zwroty akcji, pamiętne cytaty oraz detale ze świata i magii.</p>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="plot" role="radio" aria-checked="false">
+          <div class="mode-card-top">
+            <span class="mode-card-index">02</span>
+            <span class="mode-card-tag" id="tag-count-plot">FABUŁA</span>
+          </div>
+          <h2 class="mode-card-title">Fabuła &amp; Pętle</h2>
+          <p class="mode-card-desc">Sprawdź pamięć o wydarzeniach, decyzjach Subaru, walkach, zgonach i rozwiązaniach kolejnych Arców.</p>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="quote" role="radio" aria-checked="false">
+          <div class="mode-card-top">
+            <span class="mode-card-index">03</span>
+            <span class="mode-card-tag" id="tag-count-quote">CYTATY</span>
+          </div>
+          <h2 class="mode-card-title">Kto to powiedział?</h2>
+          <p class="mode-card-desc">Kultowe kwestie z Re:Zero — rozpoznaj autora cytatu, kontekst sceny albo brakujące słowa.</p>
+        </button>
+
+        <button type="button" class="mode-card" data-mode="lore" role="radio" aria-checked="false">
+          <div class="mode-card-top">
+            <span class="mode-card-index">04</span>
+            <span class="mode-card-tag" id="tag-count-lore">LORE &amp; MOCE</span>
+          </div>
+          <h2 class="mode-card-title">Świat, Magia &amp; Wiedźmy</h2>
+          <p class="mode-card-desc">Błogosławieństwa, Authority, kontrakty duchów, nazwy zaklęć, frakcje i sekrety królestwa Luguniki.</p>
+        </button>
+      </div>
+
+      <!-- Start Action Footer -->
+      <div class="start-bar">
+        <div class="start-meta">
+          <span class="eyebrow">AKTYWNA PULA PYTAŃ</span>
+          <p class="start-pool-info" id="start-pool-info">Pełny Test Wiedzy &middot; Zakres: S1–S2 &middot; 10 pytań</p>
+        </div>
+        <button type="button" class="btn-primary btn-lg" id="btn-start-quiz">
+          <span>Rozpocznij Quiz</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2: AKTYWNA ROZGRYWKA
+         ===================================================================== -->
+    <section class="quiz-screen" id="quiz-arena" aria-label="Aktywne pytanie" hidden>
+      <!-- Live Quiz HUD -->
+      <div class="quiz-hud">
+        <div class="hud-left">
+          <span class="hud-counter" id="hud-counter">PYTANIE 1 / 10</span>
+          <span class="hud-badge" id="hud-badge">S1 &middot; FABUŁA</span>
+        </div>
+        <div class="hud-right">
+          <span class="hud-streak" id="hud-streak" hidden>SERIA &times;0</span>
+          <span class="hud-score" id="hud-score">0 pkt</span>
+          <button type="button" class="btn-ghost btn-sm" id="btn-quit-quiz">Zakończ</button>
+        </div>
+      </div>
+
+      <div class="quiz-progress-bar" aria-hidden="true">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <!-- Question Card -->
+      <article class="panel-shell quiz-card">
+        <div class="quiz-card-body">
+          <div class="q-header">
+            <span class="eyebrow" id="q-kicker">PYTANIE FABULARNE</span>
+            <blockquote class="q-quote-box" id="q-quote-box" hidden></blockquote>
+            <h2 class="q-prompt" id="q-prompt">Ładowanie pytania...</h2>
+          </div>
+
+          <!-- Optional Hint Bar -->
+          <div class="q-hint-bar" id="q-hint-bar">
+            <button type="button" class="btn-ghost btn-sm" id="btn-use-hint">
+              Użyj podpowiedzi (&minus;50% pkt)
+            </button>
+            <p class="q-hint-text" id="q-hint-text" hidden></p>
+          </div>
+
+          <!-- 4 Options Grid -->
+          <div class="q-options" id="q-options" role="group" aria-label="Wybierz odpowiedź">
+            <!-- Rendered by script.js -->
+          </div>
+
+          <!-- Feedback & Explanation -->
+          <div class="q-feedback" id="q-feedback" hidden>
+            <div class="q-feedback-body">
+              <div class="q-feedback-verdict" id="q-feedback-verdict">POPRAWNA ODPOWIEDŹ!</div>
+              <p class="q-feedback-explain" id="q-feedback-explain"></p>
+            </div>
+            <button type="button" class="btn-primary" id="btn-next-question">
+              <span id="btn-next-label">Następne pytanie</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <div class="quiz-shortcuts-hint">
+        Skróty klawiszowe: <code>1</code>&ndash;<code>4</code> wybór odpowiedzi &middot; <code>Enter</code> / <code>Spacja</code> dalej &middot; <code>H</code> podpowiedź
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 3: PODSUMOWANIE I WYNIK PNG
+         ===================================================================== -->
+    <section class="quiz-screen" id="quiz-results" aria-label="Wynik quizu" hidden>
+      <div class="panel-shell results-hero">
+        <div class="results-top">
+          <div class="results-rank-wrap">
+            <span class="eyebrow" id="res-mode-meta">PEŁNY TEST WIEDZY &middot; ZAKRES S1&ndash;S2</span>
+            <h2 class="results-rank" id="res-rank-title">Święty Miecza</h2>
+            <p class="results-rank-sub" id="res-rank-sub">Perfekcyjna pamięć — nawet Reinhard kiwa z uznaniem.</p>
+          </div>
+          <div class="results-score-card">
+            <span class="mini-label">WYNIK KOŃCOWY</span>
+            <span class="results-big-score" id="res-total-score">0 pkt</span>
+            <span class="results-new-record" id="res-new-record" hidden>NOWY REKORD!</span>
+          </div>
+        </div>
+
+        <div class="results-metrics">
+          <div class="res-metric">
+            <span class="mini-label">POPRAWNE</span>
+            <strong id="res-correct-count">0 / 10</strong>
+          </div>
+          <div class="res-metric">
+            <span class="mini-label">CELNOŚĆ</span>
+            <strong id="res-accuracy">0%</strong>
+          </div>
+          <div class="res-metric">
+            <span class="mini-label">NAJLEPSZA SERIA</span>
+            <strong id="res-max-streak">0</strong>
+          </div>
+          <div class="res-metric">
+            <span class="mini-label">PODPOWIEDZI</span>
+            <strong id="res-hints-used">0</strong>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" class="btn-primary" id="btn-export-quiz-png">
+            Pobierz wynik PNG
+          </button>
+          <button type="button" class="btn-ghost" id="btn-play-again">
+            Zagraj ponownie
+          </button>
+          <button type="button" class="btn-ghost" id="btn-back-setup">
+            Zmień kategorię / zakres
+          </button>
+        </div>
+      </div>
+
+      <!-- Review list -->
+      <div class="panel-shell">
+        <div class="toolbar-row">
+          <span class="eyebrow">PRZEGLĄD ODPOWIEDZI</span>
+          <span class="mini-label" id="res-review-count">10 pytań</span>
+        </div>
+        <div class="review-list" id="results-review-list">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-note">
+        Rekordy i statystyki quizu zapisują się lokalnie w przeglądarce (<code>localStorage</code>) &middot; Filtr sezonów chroni przed spoilerami z S3 i S4.
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="bg-audio" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
