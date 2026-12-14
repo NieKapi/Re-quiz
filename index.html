@@ -10,7 +10,7 @@
   <meta property="og:site_name" content="Re:QUIZ">
   <meta property="og:url" content="https://niekapi.github.io/Re-Quiz/">
   <meta property="og:title" content="Re:QUIZ — Quiz wiedzy Re:Zero">
-  <meta property="og:description" content="80 pytań z Re:Zero: fabuła, cytaty i lore świata z filtrem sezonów bez spoilerów oraz trybem Powrotu przez Śmierć.">
+  <meta property="og:description" content="220 pytań z Re:Zero (łatwe, średnie i trudne): fabuła, cytaty i lore świata z filtrem sezonów bez spoilerów oraz trybem Powrotu przez Śmierć.">
   <meta property="og:image" content="https://niekapi.github.io/Re-Quiz/assets/img/bg2.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="736">
@@ -257,7 +257,7 @@
         </div>
       </div>
 
-      <!-- Spoiler Guard & Round Settings -->
+      <!-- Spoiler Guard, Difficulty & Round Settings -->
       <div class="panel-shell setup-controls">
         <div class="setup-row">
           <div class="setup-group">
@@ -271,12 +271,22 @@
           </div>
 
           <div class="setup-group">
+            <span class="eyebrow">POZIOM TRUDNOŚCI</span>
+            <div class="pill-group" id="diff-group" role="group" aria-label="Poziom trudności">
+              <button type="button" class="pill-btn is-active" data-diff="all">Mieszany</button>
+              <button type="button" class="pill-btn pill-btn--emerald" data-diff="easy">Łatwe</button>
+              <button type="button" class="pill-btn" data-diff="medium">Średnie</button>
+              <button type="button" class="pill-btn pill-btn--crimson" data-diff="hard">Trudne</button>
+            </div>
+          </div>
+
+          <div class="setup-group">
             <span class="eyebrow">DŁUGOŚĆ RUNDY</span>
             <div class="pill-group" id="length-group" role="group" aria-label="Liczba pytań">
               <button type="button" class="pill-btn" data-length="5">5 pytań</button>
               <button type="button" class="pill-btn is-active" data-length="10">10 pytań</button>
-              <button type="button" class="pill-btn" data-length="15">15 pytań</button>
               <button type="button" class="pill-btn" data-length="20">20 pytań</button>
+              <button type="button" class="pill-btn" data-length="30">30 pytań</button>
               <button type="button" class="pill-btn pill-btn--crimson" data-length="survival">Przetrwanie (RBD)</button>
             </div>
           </div>
@@ -288,7 +298,7 @@
         <button type="button" class="mode-card is-selected" data-mode="all" role="radio" aria-checked="true">
           <div class="mode-card-top">
             <span class="mode-card-index">01</span>
-            <span class="mode-card-tag" id="tag-count-all">80 PYTAŃ</span>
+            <span class="mode-card-tag" id="tag-count-all">220 PYTAŃ</span>
           </div>
           <h2 class="mode-card-title">Pełny Test Wiedzy</h2>
           <p class="mode-card-desc">Wszystkie pytania wymieszane razem: kluczowe zwroty akcji, pamiętne cytaty oraz detale ze świata i magii.</p>
@@ -346,6 +356,7 @@
         <div class="hud-left">
           <span class="hud-counter" id="hud-counter">PYTANIE 1 / 10</span>
           <span class="hud-badge" id="hud-badge">S1 &middot; FABUŁA</span>
+          <span class="hud-diff" id="hud-diff">ŁATWE</span>
         </div>
         <div class="hud-right">
           <span class="hud-streak" id="hud-streak" hidden>SERIA &times;0</span>

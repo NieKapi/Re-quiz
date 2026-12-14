@@ -938,6 +938,12 @@ body.has-bg-video .bg-image {
   color: var(--ink-primary);
 }
 
+.pill-btn--emerald.is-active {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+  color: var(--bg-void);
+}
+
 .toolbar-row {
   padding: 14px 18px;
   border-bottom: 1px solid var(--border-hairline);
@@ -1150,6 +1156,36 @@ body.has-bg-video .bg-image {
   background: rgba(135, 124, 232, 0.16);
   border: 1px solid rgba(135, 124, 232, 0.5);
   color: #e6e3ff;
+}
+
+.hud-diff {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: rgba(247, 248, 252, 0.06);
+  color: var(--ink-secondary);
+}
+
+.hud-diff.is-easy {
+  background: rgba(87, 196, 142, 0.14);
+  border-color: rgba(87, 196, 142, 0.55);
+  color: #b7f5d5;
+}
+
+.hud-diff.is-medium {
+  background: rgba(135, 124, 232, 0.16);
+  border-color: rgba(135, 124, 232, 0.55);
+  color: #e6e3ff;
+}
+
+.hud-diff.is-hard {
+  background: rgba(224, 36, 60, 0.18);
+  border-color: rgba(224, 36, 60, 0.65);
+  color: #ff9ba8;
 }
 
 .hud-streak {
